@@ -1,0 +1,16 @@
+[
+    {
+        "timestamp": "2025-10-19 21:38:33",
+        "student_id": "saad",
+        "student_name": "saad",
+        "status": "PRESENT",
+        "distance": "0.1850"
+    },
+    {
+        "timestamp": "2025-10-19 21:38:54",
+        "student_id": "snow",
+        "student_name": "snow",
+        "status": "PRESENT",
+        "distance": "0.1883"
+    }
+]

@@ -1,0 +1,15 @@
+Layer No.	Layer Type	Output Shape	Purpose
+1	InputLayer	(160, 160, 3)	Input RGB face image
+2	Conv2D (32 filters, 3×3)	(80, 80, 32)	Initial feature extraction
+3	BatchNormalization	(80, 80, 32)	Normalize activations
+4	ReLU6	(80, 80, 32)	Activation (limits to 6)
+5	DepthwiseConv2D	(80, 80, 32)	Depthwise convolution
+6	BatchNormalization	(80, 80, 32)	Normalization
+7	ReLU6	(80, 80, 32)	Non-linearity
+8	Conv2D (16 filters)	(80, 80, 16)	Pointwise convolution
+9–52	Inverted Residual Blocks	various sizes	MobileNetV2 core structure (feature compression & expansion)
+53	Conv2D (1280 filters)	(5, 5, 1280)	Final feature map
+54	BatchNormalization	(5, 5, 1280)	Normalize final output
+55	ReLU6	(5, 5, 1280)	Activation
+56	GlobalAveragePooling2D	(1280,)	Compute average across spatial dimensions — produces 1280-D embedding
+Output	Feature Vector (Face Embedding)	1280-dimensional vector	Used for cosine similarity matching
